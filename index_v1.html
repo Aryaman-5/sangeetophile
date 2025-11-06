@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গীতাঞ্জলি - A Tagore Archive</title>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles and Tailwind Config -->
+    <style>
+        /* Custom CSS for the aesthetic */
+        body {
+            background-color: #fdfaf6;
+            /* Subtle repeating SVG pattern inspired by Shantiniketan 'alpana' art */
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236B211E' fill-opacity='0.05'%3E%3Cpath d='M30 30c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm22 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm-44 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* Active nav link style */
+        .nav-link.active {
+            color: #B8860B; /* gold */
+            border-bottom: 2px solid #B8860B;
+            padding-bottom: 2px;
+        }
+        
+        /* Active filter button style */
+        .filter-btn.active {
+            background-color: #6B211E; /* maroon */
+            color: #fdfaf6; /* cream */
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfaf6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6B211E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+    </style>
+    
+    <script>
+        // Tailwind configuration
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'cream': '#fdfaf6',
+                'maroon': '#6B211E', // Deep oxblood/maroon
+                'gold': '#B8860B',   // Dark, antique gold
+                'paper': '#f3eada',  // A slightly darker paper color
+              },
+              fontFamily: {
+                'bengali': ['"Noto Serif Bengali"', 'serif'],
+                'english': ['"Playfair Display"', 'serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="font-bengali text-maroon/90 min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 w-full bg-cream/80 backdrop-blur-lg shadow-sm border-b border-maroon/10">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <!-- Logo/Title -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl font-english font-bold text-maroon">গীতাঞ্জলি</h1>
+                    <p class="text-sm font-english text-gold -mt-1">A Tagore Archive</p>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="flex items-center gap-6 sm:gap-8 font-english text-lg">
+                    <button class="nav-link active" data-page="home">Home</button>
+                    <button class="nav-link" data-page="favorites">Favorites</button>
+                    <button class="nav-link" data-page="stats">Log</button>
+                    <button class="nav-link" data-page="traditions">Traditions</button>
+                </div>
+            </div>
+            
+            <!-- Search and Filter Bar (Part of Home Page) -->
+            <div id="home-page-controls" class="mt-6 space-y-4">
+                <!-- Search Bar -->
+                <div>
+                    <input type="text" id="search-input" placeholder="Search by title, parjay, or ritu..." class="w-full px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english placeholder:text-maroon/40">
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div id="filter-container" class="flex flex-wrap items-center justify-center gap-2">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Puja">পূজা (Puja)</button>
+                    <button class="filter-btn" data-filter="Prem">প্রেম (Prem)</button>
+                    <button class="filter-btn" data-filter="Prakriti">প্রকৃতি (Prakriti)</button>
+                    <button class="filter-btn" data-filter="Swadesh">স্বদেশ (Swadesh)</button>
+                    <button class="filter-btn" data-filter="Barsha">বর্ষা (Rainy)</button>
+                    <button class="filter-btn" data-filter="Basanta">বসন্ত (Spring)</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- Page: Home / Song Library -->
+        <div id="home-page" class="page-content">
+            <div id="song-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Song cards will be dynamically inserted here by JavaScript -->
+            </div>
+            <div id="no-results" class="hidden text-center py-20">
+                <h2 class="text-2xl font-english text-maroon">No Songs Found</h2>
+                <p class="text-maroon/70">Try adjusting your search or filter.</p>
+            </div>
+        </div>
+        
+        <!-- Page: Favorites -->
+        <div id="favorites-page" class="page-content hidden">
+            <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">My Favorites</h2>
+            <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Favorite song cards will be inserted here -->
+            </div>
+            <div id="no-favorites" class="hidden text-center py-20">
+                <h2 class="text-2xl font-english text-maroon">No Favorites Yet</h2>
+                <p class="text-maroon/70">Click the ❤️ on any song to add it here.</p>
+            </div>
+        </div>
+        
+        <!-- Page: Listening Log / Stats -->
+        <div id="stats-page" class="page-content hidden">
+            <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">Listening Log</h2>
+            <div id="stats-content" class="bg-cream/80 border border-maroon/20 rounded-xl shadow-md p-6 max-w-2xl mx-auto">
+                <!-- Stats will be inserted here -->
+            </div>
+        </div>
+        
+        <!-- Page: Traditions (Indian/Western) -->
+        <div id="traditions-page" class="page-content hidden">
+            <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">Musical Traditions</h2>
+            <p class="font-english text-maroon/80 mb-8 max-w-3xl">Tagore was a master synthesizer, drawing inspiration from classical Indian ragas, Bengali folk, and even Western melodies. This section groups songs by their primary musical influence.</p>
+            <div id="traditions-content" class="space-y-8">
+                <!-- Tradition sections will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 mt-12 border-t border-maroon/10">
+        <p class="text-lg text-maroon font-bengali">"আগুনের পরশমণি ছোঁয়াও প্রাণে"</p>
+        <p class="text-sm font-english text-gold">"Touch my heart with your flame"</p>
+    </footer>
+
+    <!-- Song Card Template -->
+    <template id="song-card-template">
+        <div class="bg-cream/80 backdrop-blur-sm border border-maroon/20 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:scale-[1.02] flex flex-col overflow-hidden">
+            <!-- Card Header -->
+            <div class="p-5 border-b border-maroon/10">
+                <h3 class="text-2xl font-bold text-maroon font-bengali" data-field="title_bengali"></h3>
+                <p class="text-lg font-english text-gold" data-field="title_english"></p>
+            </div>
+            
+            <!-- Card Body -->
+            <div class="p-5 space-y-3 flex-grow">
+                <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Parjay:</span> <span class="font-bengali" data-field="parjay_bengali"></span> (<span class="font-english text-sm" data-field="parjay_english"></span>)</p>
+                <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Ritu:</span> <span class="font-bengali" data-field="ritu_bengali"></span> (<span class="font-english text-sm" data-field="ritu_english"></span>)</p>
+                <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Raag:</span> <span class="font-english text-sm" data-field="raag"></span></p>
+                <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Taal:</span> <span class="font-english text-sm" data-field="taal"></span></p>
+            </div>
+            
+            <!-- Card Footer -->
+            <div class="p-4 bg-maroon/5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <!-- Like Button -->
+                    <button class="like-btn text-maroon/60 hover:text-red-600 transition-all duration-200" title="Like">
+                        <svg class="w-6 h-6 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
+                    <!-- Listen Count -->
+                    <div class="flex items-center gap-1.5 text-maroon/70" title="Listen count">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M20 4a9 9 0 010 16m-7.07-7.07a1 1 0 010 1.414M6.344 17.656a5 5 0 010-7.072M4 20a9 9 0 010-16"></path></svg>
+                        <span class="font-english font-bold text-sm listen-count">0</span>
+                    </div>
+                </div>
+                <!-- Listen on YouTube Button -->
+                <button class="listen-btn flex items-center gap-2 bg-maroon/90 text-cream px-3 py-1.5 rounded-md hover:bg-maroon transition-colors duration-200">
+                    <span class="font-english text-sm font-bold">Listen</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </button>
+            </div>
+        </div>
+    </template>
+
+
+    <!-- JavaScript -->
+    <script>
+        // --- DATA ---
+        // This database is curated from the provided CSVs and supplemented
+        // to meet all feature requests (Puja, Prem, Western, etc.)
+        const songsDB = [
+            {
+                "id": "darun-agnibane",
+                "title_bengali": "দারুণ অগ্নিবাণে",
+                "title_english": "Darun Agnibane",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "গ্রীষ্ম",
+                "ritu_english": "Grishma",
+                "raag": ["Brindavani Sarang"],
+                "tradition": ["Hindustani"],
+                "taal": ["Kaharwa"]
+            },
+            {
+                "id": "eso-shyamalosundaro",
+                "title_bengali": "এসো শ্যামলসুন্দর",
+                "title_english": "Eso Shyamalosundaro",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "বর্ষা",
+                "ritu_english": "Barsha",
+                "raag": ["Desh", "Gat"],
+                "tradition": ["Hindustani", "Light classical & Regional Forms"],
+                "taal": ["Tritaal"]
+            },
+            {
+                "id": "megher-pore-megh-jomeche",
+                "title_bengali": "মেঘের পরে মেঘ জমেছে",
+                "title_english": "Megher Pore Megh Jomeche",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "বর্ষা",
+                "ritu_english": "Barsha",
+                "raag": ["Mishra Sahana"],
+                "tradition": ["Hindustani"],
+                "taal": ["Ektaal", "Tritaal"]
+            },
+            {
+                "id": "aji-sharototapone-probhat",
+                "title_bengali": "আজি শরততপনে প্রভাত",
+                "title_english": "Aji Sharototapone Probhat",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "শরৎ",
+                "ritu_english": "Sharat",
+                "raag": ["Bibhas-Baul"],
+                "tradition": ["Hindustani", "Light classical & Regional Forms"],
+                "taal": ["Ektaal"]
+            },
+            {
+                "id": "amar-nayan-bhulano-ele",
+                "title_bengali": "আমার নয়ন-ভুলানো এলে",
+                "title_english": "Amar Nayan Bhulano Ele",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "শরৎ",
+                "ritu_english": "Sharat",
+                "raag": ["Chhayanat-Baul"],
+                "tradition": ["Hindustani", "Light classical & Regional Forms"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "himer-rate-oi",
+                "title_bengali": "হিমের রাতে ওই",
+                "title_english": "Himer Rate Oi",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "হেমন্ত",
+                "ritu_english": "Hemanta",
+                "raag": ["Behag"],
+                "tradition": ["Hindustani"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "shiter-hawar-laglo-nachon",
+                "title_bengali": "শীতের হাওয়ার লাগলো নাচন",
+                "title_english": "Shiter Hawar Laglo Nachon",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "শীত",
+                "ritu_english": "Sheet",
+                "raag": ["Behag-Khambaj", "Behag-Khambaj-Baul"],
+                "tradition": ["Hindustani", "Light classical & Regional Forms"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "aj-dakhino-batashe",
+                "title_bengali": "আজ দখিনো বাতাসে",
+                "title_english": "Aj Dakhino Batashe",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "বসন্ত",
+                "ritu_english": "Basanta",
+                "raag": ["Pilu"],
+                "tradition": ["Hindustani"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "phaguner-nabino-anande",
+                "title_bengali": "ফাগুনের নবীন আনন্দে",
+                "title_english": "Phaguner Nabino Anande",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "বসন্ত",
+                "ritu_english": "Basanta",
+                "raag": ["Kafi"],
+                "tradition": ["Hindustani"],
+                "taal": ["Kaharwa"]
+            },
+            {
+                "id": "akash-bhora-surja-tara",
+                "title_bengali": "আকাশ ভরা সূর্য-তারা",
+                "title_english": "Akash Bhora Surja Tara",
+                "parjay_bengali": "প্রকৃতি",
+                "parjay_english": "Prakriti",
+                "ritu_bengali": "সাধারণ",
+                "ritu_english": "Sadharan",
+                "raag": ["Mishra Kedar"],
+                "tradition": ["Hindustani"],
+                "taal": ["Dadra"]
+            },
+            { // --- Added Songs for Filters ---
+                "id": "aguner-poroshmoni",
+                "title_bengali": "আগুনের পরশমণি",
+                "title_english": "Aguner Poroshmoni",
+                "parjay_bengali": "পূজা",
+                "parjay_english": "Puja",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["Iman-Kalyan"],
+                "tradition": ["Hindustani"],
+                "taal": ["Kaharwa"]
+            },
+            {
+                "id": "amaro-porano-jaha-chay",
+                "title_bengali": "আমারও পরানো যাহা চায়",
+                "title_english": "Amaro Porano Jaha Chay",
+                "parjay_bengali": "প্রেম",
+                "parjay_english": "Prem",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["Bhairavi"],
+                "tradition": ["Hindustani"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "jodi-tor-dak-shune-keu",
+                "title_bengali": "যদি তোর ডাক শুনে কেউ",
+                "title_english": "Jodi Tor Dak Shune Keu",
+                "parjay_bengali": "স্বদেশ",
+                "parjay_english": "Swadesh",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["Baul-Sur"],
+                "tradition": ["Light classical & Regional Forms"],
+                "taal": ["Kaharwa"]
+            },
+            {
+                "id": "o-amar-desher-mati",
+                "title_bengali": "ও আমার দেশের মাটি",
+                "title_english": "O Amar Desher Mati",
+                "parjay_bengali": "স্বদেশ",
+                "parjay_english": "Swadesh",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["Kirtan"],
+                "tradition": ["Light classical & Regional Forms"],
+                "taal": ["Dadra"]
+            },
+            { // --- Added Songs for Traditions ---
+                "id": "purano-shei-diner-kotha",
+                "title_bengali": "পুরানো সেই দিনের কথা",
+                "title_english": "Purano Shei Diner Kotha",
+                "parjay_bengali": "বিবিধ",
+                "parjay_english": "Bichitro",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["N/A"],
+                "tradition": ["Western (Scottish)"],
+                "taal": ["Dadra"]
+            },
+            {
+                "id": "kotobar-bhebechinu",
+                "title_bengali": "কতবার ভেবেছিনু",
+                "title_english": "Kotobar Bhebechinu",
+                "parjay_bengali": "প্রেম",
+                "parjay_english": "Prem",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["N/A"],
+                "tradition": ["Western (English)"],
+                "taal": ["Tritaal"]
+            },
+            {
+                "id": "bajilo-kaharo-bina",
+                "title_bengali": "বাজিল কাহার বীণা",
+                "title_english": "Bajilo Kaharo Bina",
+                "parjay_bengali": "পূজা",
+                "parjay_english": "Puja",
+                "ritu_bengali": "নেই",
+                "ritu_english": "N/A",
+                "raag": ["Sankaravaran"],
+                "tradition": ["Carnatic"],
+                "taal": ["Tritaal"]
+            }
+        ];
+
+        // --- STATE ---
+        let likedSongs = {};
+        let listenLog = {};
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        // --- DOM SELECTORS ---
+        const songGrid = document.getElementById('song-grid');
+        const favoritesGrid = document.getElementById('favorites-grid');
+        const noResults = document.getElementById('no-results');
+        const noFavorites = document.getElementById('no-favorites');
+        const statsContent = document.getElementById('stats-content');
+        const traditionsContent = document.getElementById('traditions-content');
+        const searchInput = document.getElementById('search-input');
+        const filterContainer = document.getElementById('filter-container');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+        const homePageControls = document.getElementById('home-page-controls');
+        const cardTemplate = document.getElementById('song-card-template');
+
+        // --- LOCALSTORAGE FUNCTIONS ---
+        function loadState() {
+            likedSongs = JSON.parse(localStorage.getItem('rabindraSangeetLikes')) || {};
+            listenLog = JSON.parse(localStorage.getItem('rabindraSangeetListens')) || {};
+        }
+
+        function saveState() {
+            localStorage.setItem('rabindraSangeetLikes', JSON.stringify(likedSongs));
+            localStorage.setItem('rabindraSangeetListens', JSON.stringify(listenLog));
+        }
+        
+        // --- RENDER FUNCTIONS ---
+
+        /**
+         * Creates an HTML element for a single song card.
+         * @param {object} song - The song object from songsDB.
+         * @returns {HTMLElement} - The complete card element.
+         */
+        function createSongCard(song) {
+            const card = cardTemplate.content.cloneNode(true).firstElementChild;
+            card.dataset.songId = song.id;
+
+            // Populate text content
+            card.querySelector('[data-field="title_bengali"]').textContent = song.title_bengali;
+            card.querySelector('[data-field="title_english"]').textContent = song.title_english;
+            card.querySelector('[data-field="parjay_bengali"]').textContent = song.parjay_bengali;
+            card.querySelector('[data-field="parjay_english"]').textContent = song.parjay_english;
+            card.querySelector('[data-field="ritu_bengali"]').textContent = song.ritu_bengali;
+            card.querySelector('[data-field="ritu_english"]').textContent = song.ritu_english;
+            card.querySelector('[data-field="raag"]').textContent = song.raag.join(', ');
+            card.querySelector('[data-field="taal"]').textContent = song.taal.join(', ');
+
+            // Set like button state
+            const likeBtn = card.querySelector('.like-btn');
+            if (likedSongs[song.id]) {
+                likeBtn.classList.add('text-red-600');
+                likeBtn.classList.remove('text-maroon/60');
+            }
+
+            // Set listen count
+            const listenCountEl = card.querySelector('.listen-count');
+            listenCountEl.textContent = listenLog[song.id] || 0;
+
+            // Add event listeners
+            likeBtn.addEventListener('click', () => handleLike(song.id, likeBtn));
+            card.querySelector('.listen-btn').addEventListener('click', () => handleListen(song.id, `${song.title_english} ${song.title_bengali}`, listenCountEl));
+
+            return card;
+        }
+
+        /**
+         * Renders a list of songs into a specified container.
+         * @param {Array} songsToRender - Array of song objects to display.
+         * @param {HTMLElement} container - The grid container to append cards to.
+         * @param {HTMLElement} noResultsEl - The element to show if no songs are found.
+         */
+        function renderSongs(songsToRender, container, noResultsEl) {
+            container.innerHTML = ''; // Clear previous content
+            
+            if (songsToRender.length === 0) {
+                noResultsEl.classList.remove('hidden');
+                if (container.id === 'song-grid') noResults.classList.remove('hidden');
+            } else {
+                noResultsEl.classList.add('hidden');
+                if (container.id === 'song-grid') noResults.classList.add('hidden');
+                
+                songsToRender.forEach(song => {
+                    const card = createSongCard(song);
+                    container.appendChild(card);
+                });
+            }
+        }
+        
+        /**
+         * Renders the favorites page.
+         */
+        function renderFavorites() {
+            const favSongs = songsDB.filter(song => likedSongs[song.id]);
+            renderSongs(favSongs, favoritesGrid, noFavorites);
+        }
+
+        /**
+         * Renders the stats/listening log page.
+         */
+        function renderStats() {
+            statsContent.innerHTML = ''; // Clear previous stats
+            
+            const sortedLog = Object.entries(listenLog).sort((a, b) => b[1] - a[1]); // Sort by count desc
+            const totalListens = sortedLog.reduce((acc, [, count]) => acc + count, 0);
+            const totalSongs = sortedLog.length;
+
+            let html = `
+                <div class="flex flex-col sm:flex-row justify-around gap-4 mb-6">
+                    <div class="text-center">
+                        <p class="text-4xl font-english font-bold text-gold">${totalListens}</p>
+                        <p class="font-english text-maroon/80">Total Listens</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-4xl font-english font-bold text-gold">${totalSongs}</p>
+                        <p class="font-english text-maroon/80">Unique Songs</p>
+                    </div>
+                </div>
+                <hr class="border-maroon/10 my-6">
+                <h3 class="text-xl font-english font-bold text-maroon mb-4">Listening History</h3>
+            `;
+            
+            if (sortedLog.length === 0) {
+                html += `<p class="font-english text-maroon/70 text-center">No listening history yet. Go listen to some songs!</p>`;
+            } else {
+                html += `<ul class="space-y-3 max-h-96 overflow-y-auto pr-2">`;
+                sortedLog.forEach(([songId, count]) => {
+                    const song = songsDB.find(s => s.id === songId);
+                    if (song) {
+                        html += `
+                            <li class="flex items-center justify-between p-3 bg-cream rounded-lg">
+                                <div>
+                                    <p class="font-bengali text-lg text-maroon">${song.title_bengali}</p>
+                                    <p class="font-english text-sm text-maroon/70">${song.title_english}</p>
+                                </div>
+                                <p class="font-english font-bold text-lg text-gold">${count} <span class="text-sm text-maroon/80">listens</span></p>
+                            </li>
+                        `;
+                    }
+                });
+                html += `</ul>`;
+            }
+            statsContent.innerHTML = html;
+        }
+
+        /**
+         * Renders the traditions page.
+         */
+        function renderTraditions() {
+            traditionsContent.innerHTML = ''; // Clear previous
+            
+            const traditionsMap = {};
+            songsDB.forEach(song => {
+                song.tradition.forEach(t => {
+                    if (!traditionsMap[t]) {
+                        traditionsMap[t] = [];
+                    }
+                    traditionsMap[t].push(song);
+                });
+            });
+
+            // Sort traditions to have Hindustani, Carnatic, Light, then Western
+            const sortedTraditions = Object.keys(traditionsMap).sort((a, b) => {
+                const order = ['Hindustani', 'Carnatic', 'Light classical & Regional Forms', 'Western (English)', 'Western (Scottish)'];
+                return (order.indexOf(a) === -1 ? 99 : order.indexOf(a)) - (order.indexOf(b) === -1 ? 99 : order.indexOf(b));
+            });
+
+            sortedTraditions.forEach(traditionName => {
+                const songs = traditionsMap[traditionName];
+                let sectionHtml = `
+                    <section>
+                        <h3 class="text-2xl font-english font-bold text-gold mb-3">${traditionName}</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                `;
+                
+                songs.forEach(song => {
+                    // Create a mini-card for this view
+                    sectionHtml += `
+                        <div class="bg-cream/80 border border-maroon/10 rounded-lg p-4 shadow-sm transition-all duration-300 hover:shadow-md hover:border-maroon/30">
+                            <p class="font-bengali text-xl font-bold text-maroon">${song.title_bengali}</p>
+                            <p class="font-english text-md text-maroon/80">${song.title_english}</p>
+                            <p class="font-english text-sm text-gold mt-2">Parjay: ${song.parjay_english}</p>
+                        </div>
+                    `;
+                });
+                
+                sectionHtml += `</div></section>`;
+                traditionsContent.innerHTML += sectionHtml;
+            });
+        }
+        
+        // --- EVENT HANDLERS ---
+        
+        /**
+         * Handles liking/unliking a song.
+         * @param {string} songId - The ID of the song.
+         * @param {HTMLElement} buttonEl - The button element that was clicked.
+         */
+        function handleLike(songId, buttonEl) {
+            if (likedSongs[songId]) {
+                delete likedSongs[songId];
+                buttonEl.classList.remove('text-red-600');
+                buttonEl.classList.add('text-maroon/60');
+            } else {
+                likedSongs[songId] = true;
+                buttonEl.classList.add('text-red-600');
+                buttonEl.classList.remove('text-maroon/60');
+            }
+            
+            // Subtle animation
+            buttonEl.classList.add('scale-125', 'transition-transform', 'duration-150');
+            setTimeout(() => buttonEl.classList.remove('scale-125'), 150);
+            
+            saveState();
+
+            // If we are on the favorites page, re-render it
+            if (!favoritesGrid.parentElement.classList.contains('hidden')) {
+                renderFavorites();
+            }
+        }
+
+        /**
+         * Handles listening to a song.
+         * @param {string} songId - The ID of the song.
+         * @param {string} songTitle - The full title for YouTube search.
+         * @param {HTMLElement} countEl - The element displaying the listen count.
+         */
+        function handleListen(songId, songTitle, countEl) {
+            listenLog[songId] = (listenLog[songId] || 0) + 1;
+            countEl.textContent = listenLog[songId];
+            saveState();
+            
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(songTitle + " Rabindra Sangeet")}`;
+            window.open(youtubeUrl, '_blank');
+        }
+
+        /**
+         * Filters and re-renders the main song grid based on search and filters.
+         */
+        function filterAndRenderSongs() {
+            let filteredSongs = [...songsDB];
+            
+            // Apply filter
+            if (activeFilter !== 'all') {
+                filteredSongs = filteredSongs.filter(song => 
+                    song.parjay_english === activeFilter || song.ritu_english === activeFilter
+                );
+            }
+            
+            // Apply search query
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredSongs = filteredSongs.filter(song => 
+                    song.title_bengali.includes(query) ||
+                    song.title_english.toLowerCase().includes(query) ||
+                    song.parjay_english.toLowerCase().includes(query) ||
+                    song.parjay_bengali.includes(query) ||
+                    song.ritu_english.toLowerCase().includes(query) ||
+                    song.ritu_bengali.includes(query)
+                );
+            }
+            
+            renderSongs(filteredSongs, songGrid, noResults);
+        }
+
+        /**
+         * Handles page navigation.
+         * @param {string} pageId - The ID of the page to show (e.g., 'home', 'favorites').
+         */
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show the selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Toggle home controls (search/filter)
+            if (pageId === 'home') {
+                homePageControls.style.display = 'block';
+            } else {
+                homePageControls.style.display = 'none';
+            }
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            
+            // Dynamically render content for non-home pages
+            if (pageId === 'favorites') {
+                renderFavorites();
+            } else if (pageId === 'stats') {
+                renderStats();
+            } else if (pageId === 'traditions') {
+                renderTraditions();
+            }
+        }
+
+        // --- SETUP ---
+        
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => showPage(link.dataset.page));
+            });
+            
+            // Search
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                filterAndRenderSongs();
+            });
+            
+            // Filters
+            filterContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('filter-btn')) {
+                    // Remove active class from all
+                    filterContainer.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked
+                    e.target.classList.add('active');
+                    activeFilter = e.target.dataset.filter;
+                    filterAndRenderSongs();
+                }
+            });
+        }
+        
+        // --- INITIALIZATION ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderSongs(songsDB, songGrid, noResults);
+            setupEventListeners();
+        });
+
+    </script>
+</body>
+</html>

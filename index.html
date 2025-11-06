@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>গীতাঞ্জলি - A Tagore Archive</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Styles and Tailwind Config -->
+  <style>
+    /* Custom CSS for the aesthetic */
+    body {
+      background-color: #fdfaf6;
+      /* Subtle repeating SVG pattern inspired by Shantiniketan 'alpana' art */
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236B211E' fill-opacity='0.05'%3E%3Cpath d='M30 30c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm22 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm-44 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0 22c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm0-44c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* Active nav link style */
+    .nav-link.active {
+      color: #B8860B;
+      /* gold */
+      border-bottom: 2px solid #B8860B;
+      padding-bottom: 2px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #fdfaf6;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #6B211E;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8860B;
+    }
+
+    /* Custom select dropdown */
+    .custom-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='3' stroke='%236B211E' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1.25em;
+      padding-right: 2.5rem;
+      /* Make space for the icon */
+    }
+
+    /* Loading Spinner */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader {
+      border: 4px solid #fdfaf6;
+      border-top: 4px solid #6B211E;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+  </style>
+
+  <script>
+    // Tailwind configuration
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cream': '#fdfaf6',
+            'maroon': '#6B211E', // Deep oxblood/maroon
+            'gold': '#B8860B',   // Dark, antique gold
+            'paper': '#f3eada',  // A slightly darker paper color
+          },
+          fontFamily: {
+            'bengali': ['"Noto Serif Bengali"', 'serif'],
+            'english': ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-bengali text-maroon/90 min-h-screen">
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-50 w-full bg-cream/80 backdrop-blur-lg shadow-sm border-b border-maroon/10">
+    <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Logo/Title -->
+        <div class="text-center md:text-left">
+          <h1 class="text-3xl font-english font-bold text-maroon">গীতাঞ্জলি</h1>
+          <p class="text-sm font-english text-gold -mt-1">A Tagore Archive</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex items-center gap-6 sm:gap-8 font-english text-lg">
+          <button class="nav-link active" data-page="home">Home</button>
+          <button class="nav-link" data-page="favorites">Favorites</button>
+          <button class="nav-link" data-page="stats">Log</button>
+          <button class="nav-link" data-page="traditions">Traditions</button>
+          <button class="nav-link" data-page="explore">Explore</button>
+        </div>
+
+        <!-- Auth Container -->
+        <div id="auth-container" class="font-english">
+          <button id="login-btn"
+            class="px-4 py-1.5 bg-maroon text-cream rounded-md hover:bg-maroon/90 transition-colors">Login</button>
+          <div id="user-info" class="hidden items-center gap-4">
+            <span id="user-name" class="text-maroon/80"></span>
+            <button id="logout-btn"
+              class="px-3 py-1 text-sm bg-maroon/10 text-maroon rounded-md hover:bg-maroon/20 transition-colors">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filter Bar (Part of Home Page) -->
+      <div id="home-page-controls" class="mt-6 space-y-4">
+        <!-- Search Bar -->
+        <div>
+          <input type="text" id="search-input" placeholder="Search by title..."
+            class="w-full px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english placeholder:text-maroon/40">
+        </div>
+
+        <!-- Filter Dropdowns -->
+        <div id="filter-container" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="w-full sm:w-1/2">
+            <label for="parjay-filter" class="block text-sm font-english text-maroon/70 mb-1">Parjay (Category)</label>
+            <select id="parjay-filter"
+              class="custom-select w-full px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english">
+              <!-- Options will be populated by JS -->
+            </select>
+          </div>
+          <div class="w-full sm:w-1/2">
+            <label for="ritu-filter" class="block text-sm font-english text-maroon/70 mb-1">Ritu (Season)</label>
+            <select id="ritu-filter"
+              class="custom-select w-full px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english">
+              <!-- Options will be populated by JS -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+    <!-- Page: Home / Song Library -->
+    <div id="home-page" class="page-content">
+      <div id="song-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Song cards will be dynamically inserted here by JavaScript -->
+      </div>
+      <div id="no-results" class="hidden text-center py-20">
+        <h2 class="text-2xl font-english text-maroon">No Songs Found</h2>
+        <p class="text-maroon/70">Try adjusting your search or filter.</p>
+      </div>
+    </div>
+
+    <!-- Page: Favorites -->
+    <div id="favorites-page" class="page-content hidden">
+      <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">My Favorites</h2>
+      <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Favorite song cards will be inserted here -->
+      </div>
+      <div id="no-favorites" class="hidden text-center py-20">
+        <h2 class="text-2xl font-english text-maroon">No Favorites Yet</h2>
+        <p class="text-maroon/70">Click the ❤️ on any song to add it here.</p>
+        <button id="login-prompt-fav"
+          class="mt-4 px-4 py-1.5 bg-maroon text-cream rounded-md hover:bg-maroon/90 transition-colors font-english">Login
+          to See Favorites</button>
+      </div>
+    </div>
+
+    <!-- Page: Listening Log / Stats -->
+    <div id="stats-page" class="page-content hidden">
+      <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">Listening Log</h2>
+      <div id="stats-content" class="bg-cream/80 border border-maroon/20 rounded-xl shadow-md p-6 max-w-2xl mx-auto">
+        <!-- Stats will be inserted here -->
+      </div>
+      <div id="no-stats" class="hidden text-center py-20">
+        <h2 class="text-2xl font-english text-maroon">No Listening Log</h2>
+        <p class="text-maroon/70">Login to track your listening history.</p>
+        <button id="login-prompt-stats"
+          class="mt-4 px-4 py-1.5 bg-maroon text-cream rounded-md hover:bg-maroon/90 transition-colors font-english">Login
+          to See Log</button>
+      </div>
+    </div>
+
+    <!-- Page: Traditions (Indian/Western) -->
+    <div id="traditions-page" class="page-content hidden">
+      <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">Musical Traditions
+      </h2>
+      <p class="font-english text-maroon/80 mb-8 max-w-3xl">Tagore was a master synthesizer, drawing inspiration from
+        classical Indian ragas, Bengali folk, and even Western melodies. This section groups songs by their primary
+        musical influence.</p>
+      <div id="traditions-content" class="space-y-8">
+        <!-- Tradition sections will be inserted here -->
+      </div>
+    </div>
+
+    <!-- Page: Explore Music (NEW) -->
+    <div id="explore-page" class="page-content hidden">
+      <h2 class="text-3xl font-english font-bold text-maroon mb-6 border-b-2 border-gold/30 pb-2">Explore Music</h2>
+
+      <!-- Genre Toggles -->
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <button id="explore-genre-western"
+          class="explore-genre-btn active font-english text-lg px-6 py-2 rounded-lg transition-all">Western</button>
+        <button id="explore-genre-indian"
+          class="explore-genre-btn font-english text-lg px-6 py-2 rounded-lg transition-all">Indian</button>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="space-y-4 mb-8">
+        <input type="text" id="explore-search-input" placeholder="Search by title or composer..."
+          class="w-full px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english placeholder:text-maroon/40">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <select id="explore-mood-filter"
+            class="custom-select w-full sm:w-1/3 px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english">
+            <!-- Mood options will be populated by JS -->
+          </select>
+          <select id="explore-time-filter"
+            class="custom-select w-full sm:w-1/3 px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english">
+            <!-- Time options will be populated by JS -->
+          </select>
+          <select id="explore-season-filter"
+            class="custom-select w-full sm:w-1/3 px-4 py-2 rounded-lg border border-maroon/20 bg-white/50 focus:outline-none focus:ring-2 focus:ring-gold/50 font-english">
+            <!-- Season options will be populated by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid for results -->
+      <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Explore music cards will be inserted here -->
+      </div>
+      <div id="explore-no-results" class="hidden text-center py-20">
+        <h2 class="text-2xl font-english text-maroon">No Music Found</h2>
+        <p class="text-maroon/70">Try adjusting your search or filter.</p>
+      </div>
+    </div>
+
+    <!-- Page: Song Details -->
+    <div id="details-page" class="page-content hidden">
+      <button id="back-btn"
+        class="font-english flex items-center gap-2 text-maroon/80 hover:text-gold transition-colors mb-4">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Back to list
+      </button>
+
+      <div class="bg-cream/80 border border-maroon/20 rounded-xl shadow-lg p-6 md:p-10 max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="border-b border-gold/30 pb-4 mb-6">
+          <h2 id="details-title-bengali" class="text-4xl font-bold text-maroon font-bengali"></h2>
+          <p id="details-title-english" class="text-2xl font-english text-gold"></p>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 font-english">
+          <div>
+            <p class="text-sm text-maroon/70">Parjay</p>
+            <p id="details-parjay" class="text-lg text-maroon"></p>
+          </div>
+          <div>
+            <p class="text-sm text-maroon/70">Ritu</p>
+            <p id="details-ritu" class="text-lg text-maroon"></p>
+          </div>
+          <div>
+            <p class="text-sm text-maroon/70">Raag</p>
+            <p id="details-raag" class="text-lg text-maroon"></p>
+          </div>
+          <div>
+            <p class="text-sm text-maroon/70">Taal</p>
+            <p id="details-taal" class="text-lg text-maroon"></p>
+          </div>
+        </div>
+
+        <!-- Lyrics -->
+        <div class="mb-8">
+          <h3 class="text-2xl font-english font-bold text-maroon mb-3">Lyrics (Lipi)</h3>
+          <div id="details-lyrics"
+            class="font-bengali text-lg text-maroon/90 leading-relaxed whitespace-pre-wrap p-4 bg-maroon/5 rounded-md">
+            <!-- Lyrics content -->
+          </div>
+        </div>
+
+        <!-- History -->
+        <div>
+          <h3 class="text-2xl font-english font-bold text-maroon mb-3">History & Context</h3>
+          <div id="details-history" class="font-english text-maroon/80 leading-relaxed space-y-4">
+            <!-- History content -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-10 mt-12 border-t border-maroon/10">
+    <p class="text-lg text-maroon font-bengali">"আগুনের পরশমণি ছোঁয়াও প্রাণে"</p>
+    <p class="text-sm font-english text-gold">"Touch my heart with your flame"</p>
+  </footer>
+
+  <!-- Song Card Template -->
+  <template id="song-card-template">
+    <div
+      class="bg-cream/80 backdrop-blur-sm border border-maroon/20 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:scale-[1.02] flex flex-col overflow-hidden">
+      <!-- Card Header (Clickable) -->
+      <div class="p-5 border-b border-maroon/10 cursor-pointer" data-action="details">
+        <h3 class="text-2xl font-bold text-maroon font-bengali pointer-events-none" data-field="title_bengali"></h3>
+        <p class="text-lg font-english text-gold pointer-events-none" data-field="title_english"></p>
+      </div>
+
+      <!-- Card Body -->
+      <div class="p-5 space-y-3 flex-grow" data-action="details">
+        <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Parjay:</span> <span
+            class="font-bengali" data-field="parjay_bengali"></span> (<span class="font-english text-sm"
+            data-field="parjay_english"></span>)</p>
+        <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Ritu:</span> <span class="font-bengali"
+            data-field="ritu_bengali"></span> (<span class="font-english text-sm" data-field="ritu_english"></span>)</p>
+        <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Raag:</span> <span
+            class="font-english text-sm" data-field="raag"></span></p>
+        <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Taal:</span> <span
+            class="font-english text-sm" data-field="taal"></span></p>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="p-4 bg-maroon/5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <!-- Like Button -->
+          <button class="like-btn text-maroon/60 hover:text-red-600 transition-all duration-200" title="Like">
+            <svg class="w-6 h-6 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <!-- Listen Count -->
+          <div class="flex items-center gap-1.5 text-maroon/70" title="Listen count">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.536 8.464a5 5 0 010 7.072M20 4a9 9 0 010 16m-7.07-7.07a1 1 0 010 1.414M6.344 17.656a5 5 0 010-7.072M4 20a9 9 0 010-16">
+              </path>
+            </svg>
+            <span class="font-english font-bold text-sm listen-count">0</span>
+          </div>
+        </div>
+        <!-- Listen on YouTube Button -->
+        <button
+          class="listen-btn flex items-center gap-2 bg-maroon/90 text-cream px-3 py-1.5 rounded-md hover:bg-maroon transition-colors duration-200">
+          <span class="font-english text-sm font-bold">Listen</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Explore Card Template (NEW) -->
+  <template id="explore-card-template">
+    <div
+      class="bg-cream/80 backdrop-blur-sm border border-maroon/20 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:scale-[1.02] flex flex-col overflow-hidden">
+      <!-- Card Header -->
+      <div class="p-5 border-b border-maroon/10">
+        <h3 class="text-2xl font-bold text-maroon font-english" data-field="title"></h3>
+        <p class="text-lg font-english text-gold -mt-1" data-field="composer"></p>
+      </div>
+
+      <!-- Card Body -->
+      <div class="p-5 space-y-3 flex-grow">
+        <p><span class="font-english font-bold text-maroon/80 w-20 inline-block">Mood:</span> <span
+            class="font-english text-sm" data-field="mood"></span></p>
+        <p data-field-container="time"><span
+            class="font-english font-bold text-maroon/80 w-20 inline-block">Time:</span> <span
+            class="font-english text-sm" data-field="time"></span></p>
+        <p data-field-container="season"><span
+            class="font-english font-bold text-maroon/80 w-20 inline-block">Season:</span> <span
+            class="font-english text-sm" data-field="season"></span></p>
+
+        <div class="pt-2">
+          <p class="font-english font-bold text-maroon/80 text-sm mb-1">Tags:</p>
+          <div class="flex flex-wrap gap-1" data-field="tags">
+            <!-- Tags will be inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="p-4 bg-maroon/5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <!-- Like Button -->
+          <button class="like-btn text-maroon/60 hover:text-red-600 transition-all duration-200" title="Like">
+            <svg class="w-6 h-6 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <!-- Listen Count -->
+          <div class="flex items-center gap-1.5 text-maroon/70" title="Listen count">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.536 8.464a5 5 0 010 7.072M20 4a9 9 0 010 16m-7.07-7.07a1 1 0 010 1.414M6.344 17.656a5 5 0 010-7.072M4 20a9 9 0 010-16">
+              </path>
+            </svg>
+            <span class="font-english font-bold text-sm listen-count">0</span>
+          </div>
+        </div>
+        <!-- Listen on YouTube Button -->
+        <button
+          class="listen-btn flex items-center gap-2 bg-maroon/90 text-cream px-3 py-1.5 rounded-md hover:bg-maroon transition-colors duration-200">
+          <span class="font-english text-sm font-bold">Listen</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay"
+    class="fixed inset-0 bg-cream/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
+    <div class="loader"></div>
+    <p class="font-english text-maroon mt-4">Fetching data from sheet...</p>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-cream p-8 rounded-lg shadow-xl max-w-sm w-full font-english text-center">
+      <h2 class="text-2xl font-bold text-maroon mb-4">Login</h2>
+      <p class="text-maroon/80 mb-6">This is a simulation. A real app would use Google Login. Click below to simulate
+        logging in as a guest.</p>
+      <button id="simulate-login-btn"
+        class="w-full px-4 py-2 bg-maroon text-cream rounded-md hover:bg-maroon/90 transition-colors">Simulate Login as
+        "Guest User"</button>
+      <button id="close-modal-btn" class="w-full text-sm text-maroon/60 hover:text-maroon mt-4">Cancel</button>
+    </div>
+  </div>
+
+
+  <!-- JavaScript -->
+  <script>
+    // --- DATA ---
+    // This is the full database, simulating what would be fetched from a Google Sheet.
+    // I've added Lyrics and History placeholders.
+    // --- THIS DATA IS NOW REMOVED, AS IT WILL BE FETCHED ---
+    const fullSongsDB = [];
+
+    // --- NEW EXPLORE DATA ---
+    // --- THIS DATA IS NOW REMOVED, AS IT WILL BE FETCHED ---
+    const westernData = [];
+    const indianData = [];
+
+    const filterOptions = {
+      western: {
+        mood: [
+          "delightful", "chill", "sleep", "wakeup", "proud", "excited", "angry", "cry",
+          "adventure", "chills", "study", "dance", "bounce", "energy", "suspense",
+          "jazzy", "emotional", "relax", "misc", "cool", "concertos", "hate",
+        ],
+        time: [],
+        season: [],
+      },
+      indian: {
+        mood: [
+          "calm", "happy", "longing", "serene", "peaceful", "spiritual", "intense",
+          "mystical", "introspective", "melancholic", "hopeful", "tensed", "joyful",
+          "euphoric", "fresh", "reflective", "contemplative", "sorrowful", "uplifting"
+        ],
+        time: [
+          "dawn", "morning", "early-morning", "late-morning", "afternoon", "sunset",
+          "evening", "late-evening", "night", "late-night", "midnight", "spring-morning"
+        ],
+        season: ["all-seasons", "monsoon", "winter", "autumn", "spring", "summer"],
+      },
+    };
+
+    // --- APP STATE ---
+    let songsDB = []; // Will be populated by fetch
+    let exploreDB = []; // Will be populated by processing the new data
+    let currentUser = null; // { id: 'xxx-xxx-xxx', name: 'Anonymous User' }
+    let likedSongs = {}; // User-specific (song IDs that are liked)
+    let listenLog = {}; // User-specific (listen counts per song)
+    let activeParjayFilter = 'all';
+    let activeRituFilter = 'all';
+    let searchQuery = '';
+    let previousPage = 'home'; // For back button logic
+
+    // New state for Explore page
+    let currentExploreGenre = 'western';
+    let activeExploreFilters = { mood: 'all', time: 'all', season: 'all' };
+    let exploreSearchQuery = '';
+
+
+    // --- DOM SELECTORS ---
+    const songGrid = document.getElementById('song-grid');
+    const favoritesGrid = document.getElementById('favorites-grid');
+    const noResults = document.getElementById('no-results');
+    const noFavorites = document.getElementById('no-favorites');
+    const noStats = document.getElementById('no-stats');
+    const loginPromptFav = document.getElementById('login-prompt-fav');
+    const loginPromptStats = document.getElementById('login-prompt-stats');
+    const statsContent = document.getElementById('stats-content');
+    const traditionsContent = document.getElementById('traditions-content');
+    const searchInput = document.getElementById('search-input');
+    const parjayFilter = document.getElementById('parjay-filter');
+    const rituFilter = document.getElementById('ritu-filter');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page-content');
+    const homePageControls = document.getElementById('home-page-controls');
+    const cardTemplate = document.getElementById('song-card-template');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const loginModal = document.getElementById('login-modal');
+    const simulateLoginBtn = document.getElementById('simulate-login-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const loginBtn = document.getElementById('login-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const authContainer = document.getElementById('auth-container');
+    const userInfo = document.getElementById('user-info');
+    const userNameEl = document.getElementById('user-name');
+
+    // Explore Page Selectors
+    const explorePage = document.getElementById('explore-page');
+    const exploreGrid = document.getElementById('explore-grid');
+    const exploreNoResults = document.getElementById('explore-no-results');
+    const exploreCardTemplate = document.getElementById('explore-card-template');
+    const exploreGenreWestern = document.getElementById('explore-genre-western');
+    const exploreGenreIndian = document.getElementById('explore-genre-indian');
+    const exploreSearchInput = document.getElementById('explore-search-input');
+    const exploreMoodFilter = document.getElementById('explore-mood-filter');
+    const exploreTimeFilter = document.getElementById('explore-time-filter');
+    const exploreSeasonFilter = document.getElementById('explore-season-filter');
+
+    // Details Page Selectors
+    const detailsPage = document.getElementById('details-page');
+    const backBtn = document.getElementById('back-btn');
+    const detailsTitleBengali = document.getElementById('details-title-bengali');
+    const detailsTitleEnglish = document.getElementById('details-title-english');
+    const detailsParjay = document.getElementById('details-parjay');
+    const detailsRitu = document.getElementById('details-ritu');
+    const detailsRaag = document.getElementById('details-raag');
+    const detailsTaal = document.getElementById('details-taal');
+    const detailsLyrics = document.getElementById('details-lyrics');
+    const detailsHistory = document.getElementById('details-history');
+
+    // --- AUTH & DATA FUNCTIONS ---
+
+    /**
+     * Simulates fetching user data from a "backend" (localStorage, in this case).
+     * This is called *after* login.
+     */
+    function loadUserData() {
+      if (!currentUser) {
+        likedSongs = {};
+        listenLog = {};
+        return;
+      }
+      likedSongs = JSON.parse(localStorage.getItem(currentUser.id + '_likes')) || {};
+      listenLog = JSON.parse(localStorage.getItem(currentUser.id + '_listens')) || {};
+    }
+
+    /**
+     * Simulates saving user data to a "backend".
+     */
+    function saveUserData() {
+      if (!currentUser) return; // Don't save if logged out
+      localStorage.setItem(currentUser.id + '_likes', JSON.stringify(likedSongs));
+      localStorage.setItem(currentUser.id + '_listens', JSON.stringify(listenLog));
+    }
+
+    /**
+     * Simulates fetching the main song database from a Google Sheet.
+     */
+    function fetchSongsFromSheet() {
+      loadingOverlay.classList.remove('hidden');
+
+      const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwCizRY6dbshM7b7idUFP6GHil7NESIP4o--mFJfHQsecbhpJUI9XaCtjyRyPtVQhtDyg/exec?action=getSongs';
+
+      // Just use the URL as-is, no extra ?action=getSongs
+      fetch(WEB_APP_URL)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.error) {
+            throw new Error(`API Error: ${data.error}`);
+          }
+          songsDB = data.tagore;
+          populateFilters(songsDB);
+          processExploreData(data.western, data.indian);
+          renderSongs(songsDB, songGrid, noResults);
+          loadingOverlay.classList.add('hidden');
+        })
+        .catch(error => {
+          console.error('Error fetching data from Google Sheet:', error);
+          loadingOverlay.innerHTML = `<p class="font-english text-maroon text-center">Error loading data.<br>Please check the console and the Google Apps Script URL.</p>`;
+        });
+    }
+
+    /**
+     * Processes the static Western and Indian data into a unified DB with unique IDs
+     * (Updated to accept data as arguments)
+     */
+    function processExploreData(westernData, indianData) {
+      const processedWestern = westernData.map((item, index) => ({
+        ...item,
+        id: `w-${index}`, // Unique ID
+        genre: 'western',
+      }));
+
+      const processedIndian = indianData.map((item, index) => ({
+        ...item,
+        id: `i-${index}`, // Unique ID
+        genre: 'indian',
+      }));
+
+      exploreDB = [...processedWestern, ...processedIndian];
+    }
+
+    function showLoginModal() {
+      loginModal.classList.remove('hidden');
+    }
+
+    function handleLogin() {
+      currentUser = { id: 'guest123', name: 'Guest User' };
+
+      // Update UI
+      loginModal.classList.add('hidden');
+      loginBtn.classList.add('hidden');
+      userInfo.classList.remove('hidden');
+      userInfo.classList.add('flex');
+      userNameEl.textContent = `Welcome, ${currentUser.name}`;
+
+      // Load this user's data
+      loadUserData();
+
+      // Re-render the current view to show user's data
+      filterAndRenderSongs(); // Update like buttons on home
+      if (!favoritesPage.classList.contains('hidden')) renderFavorites();
+      if (!statsPage.classList.contains('hidden')) renderStats();
+      if (!explorePage.classList.contains('hidden')) filterAndRenderExplore(); // Re-render explore
+    }
+
+    function handleLogout() {
+      currentUser = null;
+
+      // Update UI
+      loginBtn.classList.remove('hidden');
+      userInfo.classList.add('hidden');
+      userInfo.classList.remove('flex');
+      userNameEl.textContent = '';
+
+      // Clear user data
+      likedSongs = {};
+      listenLog = {};
+
+      // Re-render
+      filterAndRenderSongs(); // Update like buttons on home
+      if (!favoritesPage.classList.contains('hidden')) renderFavorites();
+      if (!statsPage.classList.contains('hidden')) renderStats();
+      if (!explorePage.classList.contains('hidden')) filterAndRenderExplore(); // Re-render explore
+    }
+
+    // --- RENDER FUNCTIONS ---
+
+    /**
+     * Creates an HTML element for a single song card.
+     * @param {object} song - The song object from songsDB.
+     * @returns {HTMLElement} - The complete card element.
+     */
+    function createSongCard(song) {
+      const card = cardTemplate.content.cloneNode(true).firstElementChild;
+      card.dataset.songId = song.id;
+
+      // Populate text content
+      card.querySelector('[data-field="title_bengali"]').textContent = song.title_bengali;
+      card.querySelector('[data-field="title_english"]').textContent = song.title_english;
+      card.querySelector('[data-field="parjay_bengali"]').textContent = song.parjay_bengali;
+      card.querySelector('[data-field="parjay_english"]').textContent = song.parjay_english;
+      card.querySelector('[data-field="ritu_bengali"]').textContent = song.ritu_bengali;
+      card.querySelector('[data-field="ritu_english"]').textContent = song.ritu_english;
+      card.querySelector('[data-field="raag"]').textContent = Array.isArray(song.raag) ? song.raag.join(', ') : song.raag;
+      card.querySelector('[data-field="taal"]').textContent = Array.isArray(song.taal) ? song.taal.join(', ') : song.taal;
+
+
+      // Set like button state
+      const likeBtn = card.querySelector('.like-btn');
+      if (likedSongs[song.id]) {
+        likeBtn.classList.add('text-red-600');
+        likeBtn.classList.remove('text-maroon/60');
+      }
+
+      // Set listen count
+      const listenCountEl = card.querySelector('.listen-count');
+      listenCountEl.textContent = listenLog[song.id] || 0;
+
+      // Add event listeners
+      likeBtn.addEventListener('click', () => handleLike(song.id, likeBtn));
+      card.querySelector('.listen-btn').addEventListener('click', () => handleListen(song.id, `${song.title_english} ${song.title_bengali}`, listenCountEl));
+
+      // Add click listener for details page
+      card.querySelectorAll('[data-action="details"]').forEach(el => {
+        el.addEventListener('click', () => showSongDetails(song.id));
+      });
+
+      return card;
+    }
+
+    /**
+     * Creates an HTML element for a single explore music card. (NEW)
+     * @param {object} item - The music item object from exploreDB.
+     * @returns {HTMLElement} - The complete card element.
+     */
+    function createExploreCard(item) {
+      const card = exploreCardTemplate.content.cloneNode(true).firstElementChild;
+      card.dataset.songId = item.id; // Use the unique ID
+
+      card.querySelector('[data-field="title"]').textContent = item.title;
+
+      const composerEl = card.querySelector('[data-field="composer"]');
+      if (item.composer) {
+        composerEl.textContent = item.composer;
+      } else {
+        composerEl.textContent = '';
+      }
+
+      card.querySelector('[data-field="mood"]').textContent = item.mood;
+
+      const timeContainer = card.querySelector('[data-field-container="time"]');
+      const seasonContainer = card.querySelector('[data-field-container="season"]');
+
+      if (item.time) {
+        card.querySelector('[data-field="time"]').textContent = item.time;
+        timeContainer.classList.remove('hidden');
+      } else {
+        timeContainer.classList.add('hidden');
+      }
+
+      if (item.season) {
+        card.querySelector('[data-field="season"]').textContent = item.season;
+        seasonContainer.classList.remove('hidden');
+      } else {
+        seasonContainer.classList.add('hidden');
+      }
+
+      // Populate tags
+      const tagsContainer = card.querySelector('[data-field="tags"]');
+      tagsContainer.innerHTML = '';
+
+      // Ensure item.tags is an array before trying to iterate
+      const tags = Array.isArray(item.tags) ? item.tags : (item.tags ? String(item.tags).split(',') : []);
+
+      tags.forEach(tag => {
+        const tagEl = document.createElement('span');
+        tagEl.className = 'px-2 py-0.5 bg-maroon/10 text-maroon text-xs font-english rounded-full';
+        tagEl.textContent = tag.trim();
+        tagsContainer.appendChild(tagEl);
+      });
+
+      // Set like button state
+      const likeBtn = card.querySelector('.like-btn');
+      if (likedSongs[item.id]) {
+        likeBtn.classList.add('text-red-600');
+        likeBtn.classList.remove('text-maroon/60');
+      }
+
+      // Set listen count
+      const listenCountEl = card.querySelector('.listen-count');
+      listenCountEl.textContent = listenLog[item.id] || 0;
+
+      // Add event listeners
+      likeBtn.addEventListener('click', () => handleLike(item.id, likeBtn));
+      card.querySelector('.listen-btn').addEventListener('click', () => handleListen(item.id, `${item.title} ${item.composer || ''}`, listenCountEl));
+
+      // Note: No details page for explore cards... yet.
+      // card.querySelectorAll('[data-action="details"]').forEach(el => {
+      //     el.addEventListener('click', () => showSongDetails(item.id));
+      // });
+
+      return card;
+    }
+
+
+    /**
+     * Renders a list of songs into a specified container.
+     * @param {Array} songsToRender - Array of song objects to display.
+     * @param {HTMLElement} container - The grid container to append cards to.
+     * @param {HTMLElement} noResultsEl - The element to show if no songs are found.
+     */
+    function renderSongs(songsToRender, container, noResultsEl) {
+      container.innerHTML = ''; // Clear previous content
+
+      if (songsToRender.length === 0 && songsDB.length > 0) { // Only show if DB is loaded
+        noResultsEl.classList.remove('hidden');
+      } else if (songsToRender.length === 0 && songsDB.length === 0 && !loadingOverlay.classList.contains('hidden')) {
+        // Do nothing, still loading
+      } else if (songsToRender.length === 0 && songsDB.length === 0) {
+        noResultsEl.classList.remove('hidden');
+      }
+      else {
+        noResultsEl.classList.add('hidden');
+
+        songsToRender.forEach(song => {
+          const card = createSongCard(song);
+          container.appendChild(card);
+        });
+      }
+    }
+
+    /**
+     * Renders the favorites page.
+     */
+    function renderFavorites() {
+      if (!currentUser) {
+        favoritesGrid.innerHTML = '';
+        noFavorites.classList.remove('hidden');
+        loginPromptFav.classList.remove('hidden');
+        return;
+      }
+
+      loginPromptFav.classList.add('hidden');
+
+      // Combine all databases for checking likes
+      const allMusic = [...songsDB, ...exploreDB];
+
+      const favItems = allMusic.filter(item => likedSongs[item.id]);
+
+      // Clear grid
+      favoritesGrid.innerHTML = '';
+
+      if (favItems.length === 0) {
+        noFavorites.classList.remove('hidden');
+      } else {
+        noFavorites.classList.add('hidden');
+        favItems.forEach(item => {
+          let card;
+          if (item.genre === 'western' || item.genre === 'indian') {
+            card = createExploreCard(item);
+          } else {
+            card = createSongCard(item);
+          }
+          favoritesGrid.appendChild(card);
+        });
+      }
+    }
+
+    /**
+     * Populates filter dropdowns based on unique values in the songsDB (NEW)
+     */
+    function populateFilters(songs) {
+      const parjays = new Set();
+      const ritus = new Set(); // This will now hold UpaParjay values
+
+      songs.forEach(song => {
+        if (song.parjay_english) parjays.add(song.parjay_english);
+        if (song.ritu_english) ritus.add(song.ritu_english); // Using ritu_english which maps to UpaParjay
+      });
+
+      // Populate Parjay Filter
+      parjayFilter.innerHTML = '<option value="all">All Parjay</option>';
+      [...parjays].sort().forEach(parjay => {
+        const optionEl = document.createElement('option');
+        optionEl.value = parjay;
+        optionEl.textContent = parjay;
+        parjayFilter.appendChild(optionEl);
+      });
+      parjayFilter.value = activeParjayFilter; // Restore selection
+
+      // Populate Ritu/UpaParjay Filter
+      rituFilter.innerHTML = '<option value="all">All UpaParjay / Ritu</option>';
+      [...ritus].sort().forEach(ritu => {
+        const optionEl = document.createElement('option');
+        optionEl.value = ritu;
+        optionEl.textContent = ritu;
+        rituFilter.appendChild(optionEl);
+      });
+      rituFilter.value = activeRituFilter; // Restore selection
+    }
+
+    /**
+     * Renders the user's listening statistics.
+     */
+    function renderStats() {
+      if (!currentUser) {
+        statsContent.innerHTML = '';
+        noStats.classList.remove('hidden');
+        loginPromptStats.classList.remove('hidden');
+        return;
+      }
+
+      loginPromptStats.classList.add('hidden');
+      noStats.classList.add('hidden');
+
+      const allMusic = [...songsDB, ...exploreDB];
+      const sortedLog = Object.entries(listenLog).sort(([, countA], [, countB]) => countB - countA);
+      const totalListens = sortedLog.reduce((acc, [, count]) => acc + count, 0);
+
+      let html = `
+                <div class="text-center mb-6">
+                    <p class="font-english text-xl text-maroon/80">Total Listens</p>
+                    <p class="font-english font-bold text-5xl text-maroon">${totalListens}</p>
+                    <p class="font-english text-xl text-maroon/80 mt-4">Most Listened</p>
+                </div>
+            `;
+
+      if (sortedLog.length === 0) {
+        html += `<p class="font-english text-maroon/70 text-center">No listening history yet. Go listen to some songs!</p>`;
+      } else {
+        html += `<ul class="space-y-3 max-h-96 overflow-y-auto pr-2">`;
+        sortedLog.forEach(([itemId, count]) => {
+          const item = allMusic.find(s => s.id === itemId);
+          if (item) {
+            html += `
+                            <li class="flex items-center justify-between p-3 bg-cream rounded-lg">
+                                <div>
+                                    <p class="font-bengali text-lg text-maroon">${item.title_bengali || item.title}</p>
+                                    <p class="font-english text-sm text-maroon/70">${item.title_english || item.composer || ''}</p>
+                                </div>
+                                <p class="font-english font-bold text-lg text-gold">${count} <span class="text-sm text-maroon/80">listens</span></p>
+                            </li>
+                        `;
+          }
+        });
+        html += `</ul>`;
+      }
+      statsContent.innerHTML = html;
+    }
+
+
+    /**
+     * Renders the traditions page.
+     */
+    function renderTraditions() {
+      traditionsContent.innerHTML = ''; // Clear previous
+
+      const traditionsMap = {};
+      songsDB.forEach(song => {
+        const traditions = Array.isArray(song.tradition) ? song.tradition : (song.tradition ? String(song.tradition).split(',') : []);
+        traditions.forEach(t_raw => {
+          const t = t_raw.trim();
+          if (!t) return;
+          if (!traditionsMap[t]) {
+            traditionsMap[t] = [];
+          }
+          traditionsMap[t].push(song);
+        });
+      });
+
+      const sortedTraditions = Object.keys(traditionsMap).sort((a, b) => {
+        const order = ['Hindustani', 'Carnatic', 'Light classical & Regional Forms', 'Western (English)', 'Western (Scottish)'];
+        return (order.indexOf(a) === -1 ? 99 : order.indexOf(a)) - (order.indexOf(b) === -1 ? 99 : order.indexOf(b));
+      });
+
+      sortedTraditions.forEach(traditionName => {
+        const songs = traditionsMap[traditionName];
+        let sectionHtml = `
+                    <section>
+                        <h3 class="text-2xl font-english font-bold text-gold mb-3">${traditionName} <span class="text-lg text-maroon/70">(${songs.length} songs)</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                `;
+
+        songs.forEach(song => {
+          sectionHtml += `
+                        <div data-song-id="${song.id}" data-action="details" class="bg-cream/80 border border-maroon/10 rounded-lg p-4 shadow-sm transition-all duration-300 hover:shadow-md hover:border-maroon/30 cursor-pointer">
+                            <p class="font-bengali text-xl font-bold text-maroon pointer-events-none">${song.title_bengali}</p>
+                            <p class="font-english text-md text-maroon/80 pointer-events-none">${song.title_english}</p>
+                            <p class="font-english text-sm text-gold mt-2 pointer-events-none">Parjay: ${song.parjay_english}</p>
+                        </div>
+                    `;
+        });
+
+        sectionHtml += `</div></section>`;
+        traditionsContent.innerHTML += sectionHtml;
+      });
+
+      // Add event listeners to the new mini-cards
+      traditionsContent.querySelectorAll('[data-action="details"]').forEach(el => {
+        el.addEventListener('click', () => showSongDetails(el.dataset.songId));
+      });
+    }
+
+    /**
+     * Renders the Explore page filters and content (NEW)
+     */
+    function renderExplorePage() {
+      updateExploreFilters();
+      filterAndRenderExplore();
+    }
+
+    /**
+     * Populates filter dropdowns for Explore page based on genre (NEW)
+     */
+    function updateExploreFilters() {
+      const options = filterOptions[currentExploreGenre];
+
+      // Mood Filter
+      exploreMoodFilter.innerHTML = '<option value="all">All Moods</option>';
+      options.mood.forEach(mood => {
+        const optionEl = document.createElement('option');
+        optionEl.value = mood;
+        optionEl.textContent = mood.charAt(0).toUpperCase() + mood.slice(1);
+        exploreMoodFilter.appendChild(optionEl);
+      });
+      exploreMoodFilter.value = activeExploreFilters.mood;
+
+      // Time Filter
+      if (options.time.length > 0) {
+        exploreTimeFilter.innerHTML = '<option value="all">All Times</option>';
+        options.time.forEach(time => {
+          const optionEl = document.createElement('option');
+          optionEl.value = time;
+          optionEl.textContent = time.charAt(0).toUpperCase() + time.slice(1);
+          exploreTimeFilter.appendChild(optionEl);
+        });
+        exploreTimeFilter.classList.remove('hidden');
+        exploreTimeFilter.value = activeExploreFilters.time;
+      } else {
+        exploreTimeFilter.classList.add('hidden');
+      }
+
+      // Season Filter
+      if (options.season.length > 0) {
+        exploreSeasonFilter.innerHTML = '<option value="all">All Seasons</option>';
+        options.season.forEach(season => {
+          const optionEl = document.createElement('option');
+          optionEl.value = season;
+          optionEl.textContent = season.charAt(0).toUpperCase() + season.slice(1);
+          exploreSeasonFilter.appendChild(optionEl);
+        });
+        exploreSeasonFilter.classList.remove('hidden');
+        exploreSeasonFilter.value = activeExploreFilters.season;
+      } else {
+        exploreSeasonFilter.classList.add('hidden');
+      }
+
+      // Update genre button active state
+      exploreGenreWestern.classList.toggle('active', currentExploreGenre === 'western');
+      exploreGenreIndian.classList.toggle('active', currentExploreGenre === 'indian');
+
+      // Style active button
+      document.querySelectorAll('.explore-genre-btn').forEach(btn => {
+        if (btn.classList.contains('active')) {
+          btn.classList.add('bg-maroon', 'text-cream', 'shadow-md');
+          btn.classList.remove('bg-maroon/5', 'text-maroon/80');
+        } else {
+          btn.classList.add('bg-maroon/5', 'text-maroon/80');
+          btn.classList.remove('bg-maroon', 'text-cream', 'shadow-md');
+        }
+      });
+    }
+
+    // --- EVENT HANDLERS ---
+
+    /**
+     * Handles liking/unliking a song.
+     * @param {string} songId - The ID of the song.
+     * @param {HTMLElement} buttonEl - The button element that was clicked.
+     */
+    function handleLike(songId, buttonEl) {
+      if (!currentUser) {
+        showLoginModal();
+        return;
+      }
+
+      if (likedSongs[songId]) {
+        delete likedSongs[songId];
+        buttonEl.classList.remove('text-red-600');
+        buttonEl.classList.add('text-maroon/60');
+      } else {
+        likedSongs[songId] = true;
+        buttonEl.classList.add('text-red-600');
+        buttonEl.classList.remove('text-maroon/60');
+      }
+
+      buttonEl.classList.add('scale-125', 'transition-transform', 'duration-150');
+      setTimeout(() => buttonEl.classList.remove('scale-125'), 150);
+
+      saveUserData();
+
+      if (!favoritesPage.classList.contains('hidden')) {
+        renderFavorites();
+      }
+    }
+
+    /**
+     * Handles listening to a song.
+     * @param {string} songId - The ID of the song.
+     * @param {string} songTitle - The full title for YouTube search.
+     * @param {HTMLElement} countEl - The element displaying the listen count.
+     */
+    function handleListen(songId, songTitle, countEl) {
+      if (!currentUser) {
+        showLoginModal();
+        return;
+      }
+
+      listenLog[songId] = (listenLog[songId] || 0) + 1;
+      countEl.textContent = listenLog[songId];
+      saveUserData();
+
+      // Find the item to check if it's Rabindra Sangeet
+      const allMusic = [...songsDB, ...exploreDB];
+      const item = allMusic.find(i => i.id === songId);
+      let query = songTitle;
+
+      // Only add "Rabindra Sangeet" if it's from the Tagore database
+      if (item && !item.genre) { // 'genre' only exists on exploreDB items
+        query += " Rabindra Sangeet";
+      }
+
+      const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+      window.open(youtubeUrl, '_blank');
+    }
+
+    /**
+     * Filters and re-renders the main song grid based on search and filters.
+     */
+    function filterAndRenderSongs() {
+      let filteredSongs = [...songsDB];
+
+      // Apply Parjay filter
+      if (activeParjayFilter !== 'all') {
+        filteredSongs = filteredSongs.filter(song => song.parjay_english === activeParjayFilter);
+      }
+
+      // Apply Ritu filter
+      if (activeRituFilter !== 'all') {
+        filteredSongs = filteredSongs.filter(song => song.ritu_english === activeRituFilter);
+      }
+
+      // Apply search query
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filteredSongs = filteredSongs.filter(song =>
+          (song.title_bengali && song.title_bengali.includes(query)) ||
+          (song.title_english && song.title_english.toLowerCase().includes(query))
+        );
+      }
+
+      renderSongs(filteredSongs, songGrid, noResults);
+    }
+
+    /**
+     * Filters and re-renders the explore music grid (NEW)
+     */
+    function filterAndRenderExplore() {
+      let filteredMusic = exploreDB.filter(item => item.genre === currentExploreGenre);
+
+      // Apply search query
+      if (exploreSearchQuery) {
+        const query = exploreSearchQuery.toLowerCase();
+        filteredMusic = filteredMusic.filter(item =>
+          item.title.toLowerCase().includes(query) ||
+          (item.composer && item.composer.toLowerCase().includes(query))
+        );
+      }
+
+      // Apply filters
+      if (activeExploreFilters.mood !== 'all') {
+        filteredMusic = filteredMusic.filter(item => item.mood === activeExploreFilters.mood);
+      }
+      if (activeExploreFilters.time !== 'all') {
+        filteredMusic = filteredMusic.filter(item => item.time === activeExploreFilters.time);
+      }
+      if (activeExploreFilters.season !== 'all') {
+        filteredMusic = filteredMusic.filter(item => item.season === activeExploreFilters.season);
+      }
+
+      // Render
+      exploreGrid.innerHTML = '';
+      if (filteredMusic.length === 0 && exploreDB.length > 0) {
+        exploreNoResults.classList.remove('hidden');
+      } else if (filteredMusic.length === 0) {
+        // Do nothing, or show a different message if needed
+      }
+      else {
+        exploreNoResults.classList.add('hidden');
+        filteredMusic.forEach(item => {
+          const card = createExploreCard(item);
+          exploreGrid.appendChild(card);
+        });
+      }
+    }
+
+
+    /**
+     * Handles page navigation.
+     * @param {string} pageId - The ID of the page to show (e.g., 'home', 'favorites').
+     */
+    function showPage(pageId) {
+      // Hide all pages
+      pages.forEach(page => page.classList.add('hidden'));
+
+      // Show the selected page
+      const pageToShow = document.getElementById(pageId + '-page');
+      if (pageToShow) {
+        pageToShow.classList.remove('hidden');
+      }
+
+      // Toggle home controls (search/filter)
+      if (pageId === 'home') {
+        homePageControls.style.display = 'block';
+      } else {
+        homePageControls.style.display = 'none';
+      }
+
+      // Update active nav link
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      // Dynamically render content for non-home pages
+      if (pageId === 'favorites') {
+        renderFavorites();
+      } else if (pageId === 'stats') {
+        renderStats();
+      } else if (pageId === 'traditions') {
+        renderTraditions();
+      } else if (pageId === 'explore') {
+        renderExplorePage();
+      }
+
+      // Store previous page *unless* we're going to details
+      if (pageId !== 'details') {
+        previousPage = pageId;
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    /**
+     * Shows the details page for a specific song
+     * @param {string} songId
+     */
+    function showSongDetails(songId) {
+      const song = songsDB.find(s => s.id === songId);
+      if (!song) return;
+
+      // Populate details page
+      detailsTitleBengali.textContent = song.title_bengali;
+      detailsTitleEnglish.textContent = song.title_english;
+      detailsParjay.textContent = `${song.parjay_bengali || song.parjay_english} (${song.parjay_english})`;
+      detailsRitu.textContent = `${song.ritu_bengali || song.ritu_english} (${song.ritu_english})`;
+
+      const raag = Array.isArray(song.raag) ? song.raag.join(', ') : song.raag;
+      detailsRaag.textContent = raag || 'N/A';
+
+      const taal = Array.isArray(song.taal) ? song.taal.join(', ') : song.taal;
+      detailsTaal.textContent = taal || 'N/A';
+
+      detailsLyrics.textContent = song.lyrics || "Lyrics (লিপি) not available for this song.";
+      detailsHistory.textContent = song.history || "History and context not available for this song.";
+
+      // Show the page
+      showPage('details');
+    }
+
+    // --- SETUP ---
+
+    function setupEventListeners() {
+      // Navigation
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => showPage(link.dataset.page));
+      });
+
+      // Search
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        filterAndRenderSongs();
+      });
+
+      // Filters
+      parjayFilter.addEventListener('change', (e) => {
+        activeParjayFilter = e.target.value;
+        filterAndRenderSongs();
+      });
+      rituFilter.addEventListener('change', (e) => {
+        activeRituFilter = e.target.value;
+        filterAndRenderSongs();
+      });
+
+      // Auth
+      loginBtn.addEventListener('click', showLoginModal);
+      logoutBtn.addEventListener('click', handleLogout);
+      simulateLoginBtn.addEventListener('click', handleLogin);
+      closeModalBtn.addEventListener('click', () => loginModal.classList.add('hidden'));
+      loginPromptFav.addEventListener('click', showLoginModal);
+      loginPromptStats.addEventListener('click', showLoginModal);
+
+      // Explore Page
+      exploreGenreWestern.addEventListener('click', () => {
+        currentExploreGenre = 'western';
+        activeExploreFilters = { mood: 'all', time: 'all', season: 'all' }; // Reset
+        exploreSearchInput.value = '';
+        exploreSearchQuery = '';
+        renderExplorePage();
+      });
+      exploreGenreIndian.addEventListener('click', () => {
+        currentExploreGenre = 'indian';
+        activeExploreFilters = { mood: 'all', time: 'all', season: 'all' }; // Reset
+        exploreSearchInput.value = '';
+        exploreSearchQuery = '';
+        renderExplorePage();
+      });
+      exploreSearchInput.addEventListener('input', (e) => {
+        exploreSearchQuery = e.target.value;
+        filterAndRenderExplore();
+      });
+      exploreMoodFilter.addEventListener('change', (e) => {
+        activeExploreFilters.mood = e.target.value;
+        filterAndRenderExplore();
+      });
+      exploreTimeFilter.addEventListener('change', (e) => {
+        activeExploreFilters.time = e.target.value;
+        filterAndRenderExplore();
+      });
+      exploreSeasonFilter.addEventListener('change', (e) => {
+        activeExploreFilters.season = e.target.value;
+        filterAndRenderExplore();
+      });
+
+      // Details Page
+      backBtn.addEventListener('click', () => showPage(previousPage));
+    }
+
+    // --- INITIALIZATION ---
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupEventListeners();
+      // processExploreData(); // This is now called inside fetchSongsFromSheet
+      fetchSongsFromSheet(); // Start the app by "fetching" data
+    });
+
+  </script>
+</body>
+
+</html>
